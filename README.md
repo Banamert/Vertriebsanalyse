@@ -33,12 +33,13 @@ Sternschema mit zwei Faktentabellen (`fakt_verkaeufe`, `fakt_plan`) und den Dime
 | `data/` | Tabellen als CSV und gesammelt in `datenmodell.xlsx` |
 | `sql/` | Vorjahresvergleich, Marge, Plan-Ist, ABC-Analyse, Rabatte (SQLite) |
 | `src/` | Python-Skripte |
-| `excel/` | Dashboard mit Regionsfilter und acht Excel-Projekte |
+| `excel/` | Dashboard mit Regionsfilter und neun Excel-Projekte |
 | `bilder/` | Diagramme |
+| `fortgeschritten/` | [Umsatzbrücke, Kaufserien, kumulierter Plan](fortgeschritten) |
 
 ## Excel-Projekte von leicht bis komplex
 
-Acht eigenständige Dateien in `excel/projekte/`. Jede enthält ein Info-Blatt mit Fragestellung, Funktionen und Annahmen.
+Neun eigenständige Dateien in `excel/projekte/`. Jede enthält ein Info-Blatt mit Fragestellung, Funktionen und Annahmen.
 
 | Nr. | Projekt | Niveau | Schwerpunkt |
 |---|---|---|---|
@@ -50,6 +51,7 @@ Acht eigenständige Dateien in `excel/projekte/`. Jede enthält ein Info-Blatt m
 | 6 | [Kundensegmentierung](excel/projekte/06_kundensegmentierung.xlsx) | fortgeschritten | RFM-Analyse, MAXWENNS, QUANTILSRANG |
 | 7 | [Umsatzprognose 2027](excel/projekte/07_umsatzprognose.xlsx) | schwer | Trend, Saisonindex, Prognosefehler |
 | 8 | [Investitionsrechnung](excel/projekte/08_investitionsrechnung.xlsx) | komplex | Kapitalwert, IKV, Szenarien, Sensitivität |
+| 9 | [Integriertes Finanzmodell](excel/projekte/09_finanzmodell.xlsx) | sehr komplex | GuV, Bilanz und Cashflow verknüpft, drei Szenarien |
 
 ## Ausführen
 
@@ -59,6 +61,7 @@ python src/daten_erzeugen.py
 python src/analyse.py
 python src/excel_erstellen.py
 python src/excel_projekte.py
+python fortgeschritten/analyse.py
 ```
 
 ## Grenzen

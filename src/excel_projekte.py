@@ -1,4 +1,4 @@
-"""Erstellt acht Excel-Projekte von leicht bis komplex. Alle Daten sind fiktiv."""
+"""Erstellt neun Excel-Projekte von leicht bis komplex. Alle Daten sind fiktiv."""
 import random
 from datetime import date, timedelta
 from pathlib import Path
@@ -67,7 +67,7 @@ def regel(ws, bereich, formel, farbe):
     ws.conditional_formatting.add(bereich, FormulaRule(formula=[formel], fill=farbe))
 
 
-def diagramm(ws, art, text, blatt, spalten, erste, letzte, anker, fmt="#,##0", kat=1, legende=True):
+def diagramm(ws, art, text, blatt, spalten, erste, letzte, anker, fmt="#,##0", kat=1, legende=True, null=True):
     d = art()
     d.title, d.height, d.width, d.roundedCorners = text, 7.5, 16, False
     d.title.overlay = False
@@ -77,7 +77,8 @@ def diagramm(ws, art, text, blatt, spalten, erste, letzte, anker, fmt="#,##0", k
     d.x_axis.delete = d.y_axis.delete = False
     d.x_axis.tickLblPos = "low"
     d.y_axis.number_format = fmt
-    d.y_axis.scaling.min = 0
+    if null:
+        d.y_axis.scaling.min = 0
     for serie, farbe in zip(d.series, FARBEN):
         if art is LineChart:
             serie.graphicalProperties.line.solidFill = farbe
@@ -128,7 +129,7 @@ def verkaufsdaten():
 
 def p1_reisekosten():
     rng = random.Random(1)
-    wb = neu("Reisekostenabrechnung", "1 von 8, leicht", "Was kosten die Dienstreisen pro Person und insgesamt?",
+    wb = neu("Reisekostenabrechnung", "1 von 9, leicht", "Was kosten die Dienstreisen pro Person und insgesamt?",
              "SUMME, MITTELWERT, MAX, ANZAHL, SUMMEWENN, absolute Bezüge ($)",
              "Kilometersatz 0,30 € (Eingabefeld, bitte vor echter Nutzung prüfen).")
     ws = wb.create_sheet("Reisekosten")
@@ -163,7 +164,7 @@ def p1_reisekosten():
 
 
 def p2_angebot():
-    wb = neu("Angebotskalkulation", "2 von 8, leicht", "Was kostet ein Angebot mit Mengenrabatt und Umsatzsteuer?",
+    wb = neu("Angebotskalkulation", "2 von 9, leicht", "Was kostet ein Angebot mit Mengenrabatt und Umsatzsteuer?",
              "SVERWEIS (genau und ungefähr), WENN, RUNDEN, Auswahlliste",
              "Rabattstaffel ist erfunden. Umsatzsteuer 19 % als Eingabefeld.")
     ws, pr = wb.create_sheet("Angebot"), wb.create_sheet("Preisliste")
@@ -202,7 +203,7 @@ def p2_angebot():
 
 def p3_offene_posten():
     rng = random.Random(3)
-    wb = neu("Offene Posten", "3 von 8, mittel", "Welche Rechnungen sind überfällig und wie alt sind sie?",
+    wb = neu("Offene Posten", "3 von 9, mittel", "Welche Rechnungen sind überfällig und wie alt sind sie?",
              "WENN (verschachtelt), ZÄHLENWENNS, SUMMEWENNS, Datumsrechnung, bedingte Formatierung, Diagramm",
              "Fester Stichtag 31.12.2026, damit die Ergebnisse gleich bleiben.")
     ue, ws = wb.create_sheet("Auswertung"), wb.create_sheet("Rechnungen")
@@ -246,7 +247,7 @@ def p3_offene_posten():
 
 def p4_lager():
     rng = random.Random(4)
-    wb = neu("Lagerbestand und Bestellvorschlag", "4 von 8, mittel", "Was muss wann nachbestellt werden?",
+    wb = neu("Lagerbestand und Bestellvorschlag", "4 von 9, mittel", "Was muss wann nachbestellt werden?",
              "INDEX und VERGLEICH, AUFRUNDEN, RANG, SUMMEWENNS, ABC-Analyse, bedingte Formatierung",
              "Sicherheitsbestand und Zielreichweite in Tagen sind Eingabefelder. ABC-Grenzen: 80 % und 95 % des Lagerwerts.")
     ws, su = wb.create_sheet("Lager"), wb.create_sheet("Artikelsuche")
@@ -297,7 +298,7 @@ def p4_lager():
 
 def p5_budget():
     rng = random.Random(5)
-    wb = neu("Budgetkontrolle nach Kostenstellen", "5 von 8, fortgeschritten",
+    wb = neu("Budgetkontrolle nach Kostenstellen", "5 von 9, fortgeschritten",
              "Wo weichen die Kosten vom Budget ab, im Monat und seit Jahresbeginn?",
              "SUMMEWENNS mit Platzhalter, EDATUM, DATUM, zwei Filter, Ampel, kumulierte Werte, Diagramm",
              "Budget pro Monat gleich verteilt. Ampel: grün bis 0 %, gelb bis 5 %, rot über 5 % Überschreitung.")
@@ -363,7 +364,7 @@ def p5_budget():
 
 
 def p6_kunden():
-    wb = neu("Kundensegmentierung (RFM)", "6 von 8, fortgeschritten",
+    wb = neu("Kundensegmentierung (RFM)", "6 von 9, fortgeschritten",
              "Welche Kunden sind besonders wertvoll und welche drohen abzuwandern?",
              "MAXWENNS, ZÄHLENWENNS, SUMMEWENNS, QUANTILSRANG, MIN, GANZZAHL, verschachtelte WENN-Logik",
              "RFM = letzter Kauf, Häufigkeit, Umsatz im Jahr 2026. Punkte von 1 bis 5 nach Rang. Segmentgrenzen sind selbst gewählt.")
@@ -407,7 +408,7 @@ def p6_kunden():
 
 
 def p7_prognose():
-    wb = neu("Umsatzprognose 2027", "7 von 8, schwer", "Wie viel Umsatz ist 2027 zu erwarten?",
+    wb = neu("Umsatzprognose 2027", "7 von 9, schwer", "Wie viel Umsatz ist 2027 zu erwarten?",
              "STEIGUNG, ACHSENABSCHNITT, STFEHLERYX, Saisonindex, SUMMENPRODUKT, mittlerer prozentualer Fehler",
              "Linearer Trend mit Saisonindex aus nur zwei Jahren. Der Fehler gilt für bekannte Monate und ist "
              "daher eher zu günstig. Die Spanne (plus/minus 2 Standardfehler) ist eine grobe Orientierung.")
@@ -444,7 +445,7 @@ def p7_prognose():
 
 
 def p8_investition():
-    wb = neu("Investitionsrechnung mit Szenarien", "8 von 8, komplex", "Lohnt sich die Einführung eines neuen Produkts?",
+    wb = neu("Investitionsrechnung mit Szenarien", "8 von 9, komplex", "Lohnt sich die Einführung eines neuen Produkts?",
              "NBW, IKV, INDEX und VERGLEICH, SUMMENPRODUKT, Szenarien, Sensitivitätsanalyse, Kontrollrechnung",
              "Laufzeit 5 Jahre, lineare Abschreibung auf null, Restwert voll versteuert, Verluste sofort verrechenbar. "
              "Alle Werte und Wahrscheinlichkeiten sind erfunden.")
@@ -521,9 +522,106 @@ def p8_investition():
                                                  **{n: [26] + [14] * 6 for n in namen}})
 
 
+def p9_finanzmodell():
+    wb = neu("Integriertes Finanzmodell", "9 von 9, sehr komplex",
+             "Reicht das Geld, und passen Gewinn, Bilanz und Kasse zusammen?",
+             "INDEX und VERGLEICH, MAX, MIN, verknüpfte Blätter, Szenarien, Bilanzkontrolle",
+             "Forderungen, Vorräte und Verbindlichkeiten werden aus Tagen berechnet (30 Tage pro Monat). Steuern "
+             "werden im selben Monat bezahlt, Verluste nicht verrechnet. Keine Umsatzsteuer, keine Ausschüttung.")
+    ue, an, gu, bi, cf = (wb.create_sheet(n) for n in ("Übersicht", "Annahmen", "GuV", "Bilanz", "Cashflow"))
+    namen, geld = ["Basis", "Umsatzrückgang", "Kunden zahlen später"], '#,##0;[Red]-#,##0;"-"'
+    titel(an, "Annahmen")
+    kopf(an, 3, ["Größe", *namen, "Aktiv"])
+    for r, (t, w, f) in enumerate([
+            ("Umsatz im Januar", [240000] * 3, ZAHL), ("Wachstum pro Monat", [.01, -.02, .01], PROZ),
+            ("Wareneinsatz (Anteil am Umsatz)", [.58, .60, .58], PROZ), ("Personalkosten pro Monat", [52000] * 3, ZAHL),
+            ("Sonstige Kosten pro Monat", [21000] * 3, ZAHL), ("Zahlungsziel Kunden (Tage)", [35, 35, 60], "0"),
+            ("Lagerdauer (Tage)", [40, 45, 40], "0"), ("Zahlungsziel Lieferanten (Tage)", [30] * 3, "0"),
+            ("Investition im April", [90000] * 3, ZAHL), ("Nutzungsdauer (Monate)", [60] * 3, "0"),
+            ("Kreditzins pro Jahr", [.06] * 3, PROZ), ("Tilgung pro Monat", [5000] * 3, ZAHL),
+            ("Steuersatz", [.30] * 3, PROZ), ("Mindestbestand Kasse", [25000] * 3, ZAHL)], 4):
+        schreibe(an, f"A{r}", t)
+        for s, x in zip("BCD", w):
+            schreibe(an, f"{s}{r}", x, f, eingabe=True)
+        schreibe(an, f"E{r}", f"=INDEX(B{r}:D{r},MATCH(Übersicht!$B$3,$B$3:$D$3,0))", f, fett=True)
+    schreibe(an, "A19", "Saisonfaktor", fett=True)
+    kopf(an, 20, ["Monat"] + [date(2027, m, 1).strftime("%m/%Y") for m in range(1, 13)])
+    schreibe(an, "A21", "Faktor")
+    for m, x in enumerate([1, .92, 1.02, .98, .96, .92, .82, .80, 1.08, 1.12, 1.22, 1.16]):
+        schreibe(an, f"{sp(m + 2)}21", x, "0.00", eingabe=True)
+    a = lambda z: f"Annahmen!$E${z}"
+    monate = [date(2027, m, 1).strftime("%m/%Y") for m in range(1, 13)]
+
+    def blatt(ws, text, posten, start):
+        """posten: (Name, Formel mit {s} = Spalte und {v} = Vorspalte, Startwert, fett)"""
+        titel(ws, text)
+        kopf(ws, 3, ["Euro", *(["Start"] if start else []), *monate])
+        for r, (name, formel, anfang, fett) in enumerate(posten, 4):
+            schreibe(ws, f"A{r}", name, fett=fett)
+            if start and anfang is not None:
+                eingabe = not isinstance(anfang, str)
+                schreibe(ws, f"B{r}", anfang, geld, eingabe=eingabe, fett=fett)
+            for m in range(12):
+                schreibe(ws, f"{sp(m + 3)}{r}" if start else f"{sp(m + 2)}{r}",
+                         formel.format(s=sp(m + 3), v=sp(m + 2), g=sp(m + 2), gv=sp(m + 1), n=m), geld, fett=fett)
+        ws.freeze_panes = "B4"
+
+    # GuV und Cashflow beginnen in Spalte B, die Bilanz hat in B den Startwert und ist um eine Spalte versetzt
+    blatt(gu, "Gewinn- und Verlustrechnung 2027", [
+        ("Umsatz", f"={a(4)}*(1+{a(5)})^{{n}}*Annahmen!{{g}}21", None, False),
+        ("Wareneinsatz", f"=-{{g}}4*{a(6)}", None, False), ("Rohertrag", "={g}4+{g}5", None, True),
+        ("Personalkosten", f"=-{a(7)}", None, False), ("Sonstige Kosten", f"=-{a(8)}", None, False),
+        ("Abschreibung", f"=-MIN(Bilanz!{{g}}4,Bilanz!$B$4/36+IF({{n}}>=3,{a(12)}/{a(13)},0))", None, False),
+        ("Betriebsergebnis", "=SUM({g}6:{g}9)", None, True), ("Zinsen", f"=-Bilanz!{{g}}10*{a(14)}/12", None, False),
+        ("Gewinn vor Steuern", "={g}10+{g}11", None, True), ("Steuern", f"=-MAX(0,{{g}}12)*{a(16)}", None, False),
+        ("Gewinn nach Steuern", "={g}12+{g}13", None, True)], False)
+    blatt(bi, "Bilanz 2027", [
+        ("Anlagevermögen", "={v}4+GuV!{g}9-Cashflow!{g}9", 72000, False),
+        ("Vorräte", f"=-GuV!{{g}}5*{a(10)}/30", 180000, False), ("Forderungen", f"=GuV!{{g}}4*{a(9)}/30", 270000, False),
+        ("Kasse", "=Cashflow!{g}14", 90000, False), ("Summe Vermögen", "=SUM({s}4:{s}7)", "=SUM(B4:B7)", True),
+        ("Eigenkapital", "={v}9+GuV!{g}14", "=B8-B10-B11", False), ("Darlehen", "={v}10+Cashflow!{g}11", 180000, False),
+        ("Verbindlichkeiten", f"=-GuV!{{g}}5*{a(11)}/30", 140000, False),
+        ("Summe Kapital", "=SUM({s}9:{s}11)", "=SUM(B9:B11)", True),
+        ("Kontrolle (muss 0 sein)", "=ROUND({s}8-{s}12,2)", "=ROUND(B8-B12,2)", False)], True)
+    blatt(cf, "Cashflow 2027", [
+        ("Gewinn nach Steuern", "=GuV!{g}14", None, False), ("Abschreibung", "=-GuV!{g}9", None, False),
+        ("Veränderung Vorräte und Forderungen", "=SUM(Bilanz!{v}5:{v}6)-SUM(Bilanz!{s}5:{s}6)", None, False),
+        ("Veränderung Verbindlichkeiten", "=Bilanz!{s}11-Bilanz!{v}11", None, False),
+        ("Cashflow aus dem Geschäft", "=SUM({g}4:{g}7)", None, True),
+        ("Investition", f"=IF({{n}}=3,-{a(12)},0)", None, False), ("Cashflow nach Investition", "={g}8+{g}9", None, True),
+        ("Tilgung", f"=-MIN({a(15)},Bilanz!{{v}}10)", None, False), ("Veränderung der Kasse", "={g}10+{g}11", None, True),
+        ("Kasse am Monatsanfang", "=Bilanz!{v}7", None, False), ("Kasse am Monatsende", "={g}13+{g}12", None, True)], False)
+    titel(ue, "Finanzplan 2027")
+    schreibe(ue, "A3", "Szenario wählen")
+    schreibe(ue, "B3", "Basis", eingabe=True)
+    auswahl(ue, "B3", "Annahmen!$B$3:$D$3")
+    kopf(ue, 5, ["Kennzahl", "Wert"])
+    for r, (t, f, fm) in enumerate([
+            ("Umsatz im Jahr", "=SUM(GuV!B4:M4)", EURO), ("Gewinn nach Steuern", "=SUM(GuV!B14:M14)", EURO),
+            ("Cashflow aus dem Geschäft", "=SUM(Cashflow!B8:M8)", EURO), ("Kasse am Jahresende", "=Cashflow!M14", EURO),
+            ("Tiefster Kassenstand", "=MIN(Cashflow!B14:M14)", EURO),
+            ("Monat des Tiefststands", "=INDEX(Cashflow!B3:M3,MATCH(B10,Cashflow!B14:M14,0))", None),
+            ("Zusätzlicher Finanzbedarf", f"=MAX(0,{a(17)}-B10)", EURO),
+            ("Eigenkapitalquote am Jahresende", "=Bilanz!N9/Bilanz!N8", PROZ),
+            ("Bilanzkontrolle", '=IF(SUMPRODUCT(ABS(Bilanz!B13:N13))=0,"OK","Prüfen")', None)], 6):
+        schreibe(ue, f"A{r}", t)
+        schreibe(ue, f"B{r}", f, fm).alignment = Alignment(horizontal="right")
+    regel(ue, "B14", '$B$14="OK"', GRUEN)
+    regel(ue, "B12", "$B$12>0", ROT)
+    # Hilfstabelle für das Diagramm
+    kopf(ue, 20, ["Monat", "Kasse", "Mindestbestand"])
+    for m in range(12):
+        schreibe(ue, f"A{21 + m}", f"=Cashflow!{sp(m + 2)}3")
+        schreibe(ue, f"B{21 + m}", f"=Cashflow!{sp(m + 2)}14", EURO)
+        schreibe(ue, f"C{21 + m}", f"={a(17)}", EURO)
+    diagramm(ue, LineChart, "Kasse am Monatsende in Euro", ue, [2, 3], 20, 32, "E3", null=False)
+    sichern(wb, "09_finanzmodell.xlsx", {"Übersicht": [34, 22, 16], "Annahmen": [34, 16, 16, 21] + [13] * 9,
+                                         **{n: [36] + [11] * 13 for n in ("GuV", "Bilanz", "Cashflow")}})
+
+
 if __name__ == "__main__":
     ZIEL.mkdir(parents=True, exist_ok=True)
     for bauen in (p1_reisekosten, p2_angebot, p3_offene_posten, p4_lager,
-                  p5_budget, p6_kunden, p7_prognose, p8_investition):
+                  p5_budget, p6_kunden, p7_prognose, p8_investition, p9_finanzmodell):
         bauen()
         print(bauen.__name__, "fertig")
