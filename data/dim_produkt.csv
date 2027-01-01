@@ -1,0 +1,17 @@
+produkt_id,produkt,kategorie,listenpreis,stueckkosten
+P01,Schreibtisch,Möbel,420,277.2
+P02,Bürostuhl,Möbel,310,204.6
+P03,Regal,Möbel,180,118.8
+P04,Konferenztisch,Möbel,890,587.4
+P05,Monitor,Technik,260,197.6
+P06,Drucker,Technik,340,258.4
+P07,Dockingstation,Technik,170,129.2
+P08,Headset,Technik,95,72.2
+P09,Kopierpapier,Papier,24,13.92
+P10,Notizblöcke,Papier,9,5.22
+P11,Umschläge,Papier,14,8.12
+P12,Etiketten,Papier,12,6.96
+P13,Ordner,Zubehör,6,2.7
+P14,Stifte-Set,Zubehör,11,4.95
+P15,Schreibtischlampe,Zubehör,48,21.6
+P16,Whiteboard,Zubehör,75,33.75
