@@ -1,0 +1,23 @@
+relationship 8c76f4aa-4623-507c-8f75-e65d68d3aae3
+	fromColumn: fakt_verkaeufe.datum
+	toColumn: dim_datum.datum
+
+relationship 1d63b289-77af-5907-ac64-4c6ede4cea83
+	fromColumn: fakt_verkaeufe.kunde_id
+	toColumn: dim_kunde.kunde_id
+
+relationship 53e4b043-13e2-58e2-8902-cf46019f57ac
+	fromColumn: fakt_verkaeufe.produkt_id
+	toColumn: dim_produkt.produkt_id
+
+relationship 61bbc12b-1b05-5844-81ce-ed8591a4f946
+	fromColumn: dim_kunde.region
+	toColumn: dim_region.region
+
+relationship 5ac50820-2fdb-52fe-9f95-da6ff118cd31
+	fromColumn: fakt_plan.region
+	toColumn: dim_region.region
+
+relationship 30b8530e-fc85-5677-8ee7-939f05a7cc6b
+	fromColumn: fakt_plan.monat
+	toColumn: dim_datum.datum

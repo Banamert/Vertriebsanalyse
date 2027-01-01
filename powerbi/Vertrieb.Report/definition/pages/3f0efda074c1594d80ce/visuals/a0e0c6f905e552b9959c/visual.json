@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "a0e0c6f905e552b9959c",
+  "position": {
+    "x": 438.6666666666667,
+    "y": 76,
+    "z": 2000,
+    "height": 104,
+    "width": 402.6666666666667,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fakt_verkaeufe"
+                    }
+                  },
+                  "Property": "Rabattquote"
+                }
+              },
+              "queryRef": "fakt_verkaeufe.Rabattquote",
+              "nativeQueryRef": "Rabattquote"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

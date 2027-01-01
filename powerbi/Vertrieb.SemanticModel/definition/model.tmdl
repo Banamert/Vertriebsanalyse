@@ -1,0 +1,17 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: de-DE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table fakt_verkaeufe
+ref table fakt_plan
+ref table dim_datum
+ref table dim_kunde
+ref table dim_produkt
+ref table dim_region

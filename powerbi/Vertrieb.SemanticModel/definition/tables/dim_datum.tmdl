@@ -1,0 +1,47 @@
+table dim_datum
+	lineageTag: 580ad3ef-d4bc-5730-a88b-b6ccea39e05c
+	dataCategory: Time
+
+	column datum
+		dataType: dateTime
+		isKey
+		formatString: dd.mm.yyyy
+		lineageTag: ce48d898-e32b-5a47-8c37-54dd0aaa4acf
+		summarizeBy: none
+		sourceColumn: datum
+
+	column jahr
+		dataType: int64
+		lineageTag: 06e0bb45-2d1b-5bd9-b3d0-5e6ab49ad5c2
+		summarizeBy: none
+		sourceColumn: jahr
+
+	column quartal
+		dataType: string
+		lineageTag: 7efd67b6-bfa1-58bd-be77-d442cfdab4e3
+		summarizeBy: none
+		sourceColumn: quartal
+
+	column monat_nr
+		dataType: int64
+		lineageTag: c6b47748-1bd5-5e4b-ba08-9d0eca4dc211
+		summarizeBy: none
+		sourceColumn: monat_nr
+
+	column monat
+		dataType: string
+		lineageTag: 815a604a-1758-5e28-8233-ca00d8e3d6e2
+		summarizeBy: none
+		sourceColumn: monat
+		sortByColumn: monat_nr
+
+	partition dim_datum = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(Datenordner & "dim_datum.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Kopfzeile = Table.PromoteHeaders(Quelle, [PromoteAllScalars = true]),
+				    Typen = Table.TransformColumnTypes(Kopfzeile, {{"datum", type date}, {"jahr", Int64.Type}, {"quartal", type text}, {"monat_nr", Int64.Type}}, "en-US"),
+				    Monatsname = Table.AddColumn(Typen, "monat", each {"Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"}{[monat_nr] - 1}, type text)
+				in
+				    Monatsname

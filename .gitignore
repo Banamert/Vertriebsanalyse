@@ -3,3 +3,7 @@ __pycache__/
 *.db
 ~$*
 .DS_Store
+
+# Lokale Dateien von Power BI
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

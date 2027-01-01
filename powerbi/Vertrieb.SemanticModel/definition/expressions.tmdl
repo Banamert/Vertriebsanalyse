@@ -1,0 +1,5 @@
+/// Ordner mit den CSV-Dateien, mit Backslash am Ende
+expression Datenordner = "C:\Projekte\Vertriebsanalyse\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 169615a4-3449-5501-9b48-90a9ac62b13c
+
+	annotation PBI_ResultType = Text

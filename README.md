@@ -34,6 +34,7 @@ Sternschema mit zwei Faktentabellen (`fakt_verkaeufe`, `fakt_plan`) und den Dime
 | `sql/` | Vorjahresvergleich, Marge, Plan-Ist, ABC-Analyse, Rabatte (SQLite) |
 | `src/` | Python-Skripte |
 | `excel/` | Dashboard mit Regionsfilter und neun Excel-Projekte |
+| `powerbi/` | [Power-BI-Bericht](powerbi) als PBIP-Projekt |
 | `bilder/` | Diagramme |
 | `fortgeschritten/` | [Umsatzbrücke, Kaufserien, kumulierter Plan](fortgeschritten) |
 
@@ -62,6 +63,7 @@ python src/analyse.py
 python src/excel_erstellen.py
 python src/excel_projekte.py
 python fortgeschritten/analyse.py
+python src/powerbi_erstellen.py
 ```
 
 ## Grenzen

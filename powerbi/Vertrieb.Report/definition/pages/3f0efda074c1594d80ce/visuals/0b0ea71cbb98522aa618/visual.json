@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0b0ea71cbb98522aa618",
+  "position": {
+    "x": 24.0,
+    "y": 76,
+    "z": 1000,
+    "height": 104,
+    "width": 402.6666666666667,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fakt_verkaeufe"
+                    }
+                  },
+                  "Property": "Anteil Top 10 Kunden"
+                }
+              },
+              "queryRef": "fakt_verkaeufe.Anteil Top 10 Kunden",
+              "nativeQueryRef": "Anteil Top 10 Kunden"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

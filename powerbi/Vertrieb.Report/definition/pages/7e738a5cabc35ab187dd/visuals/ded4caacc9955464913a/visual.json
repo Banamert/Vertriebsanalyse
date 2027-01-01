@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ded4caacc9955464913a",
+  "position": {
+    "x": 521.6,
+    "y": 76,
+    "z": 3000,
+    "height": 104,
+    "width": 236.8,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fakt_verkaeufe"
+                    }
+                  },
+                  "Property": "Planabweichung"
+                }
+              },
+              "queryRef": "fakt_verkaeufe.Planabweichung",
+              "nativeQueryRef": "Planabweichung"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,19 @@
+table dim_region
+	lineageTag: 2ce9087a-c1c0-5fb2-a899-19921e7959df
+
+	column region
+		dataType: string
+		isKey
+		lineageTag: 0dce6025-3c72-5c7d-abf8-e53badffb6fb
+		summarizeBy: none
+		sourceColumn: region
+
+	partition dim_region = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(Datenordner & "dim_region.csv"), [Delimiter = ",", Columns = 1, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Kopfzeile = Table.PromoteHeaders(Quelle, [PromoteAllScalars = true]),
+				    Typen = Table.TransformColumnTypes(Kopfzeile, {{"region", type text}}, "en-US")
+				in
+				    Typen

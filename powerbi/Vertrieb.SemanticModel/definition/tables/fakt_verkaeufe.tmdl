@@ -1,0 +1,121 @@
+table fakt_verkaeufe
+	lineageTag: 0b8d0407-586e-5efa-a29e-ef5e72495800
+
+	/// Umsatz nach Rabatt
+	measure 'Umsatz' = SUM(fakt_verkaeufe[umsatz_betrag])
+		formatString: #,0\ "€"
+		lineageTag: 82f2ba0b-eda8-5768-99c4-fa42f4652a44
+
+	/// Umsatz minus Stückkosten
+	measure 'Deckungsbeitrag' = [Umsatz] - SUM(fakt_verkaeufe[kosten])
+		formatString: #,0\ "€"
+		lineageTag: 6190b42c-827f-5a9f-ad3c-54e17d09edac
+
+	/// Deckungsbeitrag geteilt durch Umsatz
+	measure 'Marge' = DIVIDE([Deckungsbeitrag], [Umsatz])
+		formatString: 0.0%
+		lineageTag: 926c84d3-c6c9-5479-a84a-410ba253153b
+
+	/// Gleicher Zeitraum im Vorjahr
+	measure 'Umsatz Vorjahr' = CALCULATE([Umsatz], SAMEPERIODLASTYEAR(dim_datum[datum]))
+		formatString: #,0\ "€"
+		lineageTag: 24ce5b2a-2f86-5184-a9eb-dc315fd40321
+
+	/// Veränderung zum Vorjahr
+	measure 'Wachstum' = DIVIDE([Umsatz] - [Umsatz Vorjahr], [Umsatz Vorjahr])
+		formatString: 0.0%
+		lineageTag: 6c59b827-ebae-50e9-ab8e-af7992b38730
+
+	/// Den Plan gibt es nur pro Region und Monat, deshalb leer bei Filter auf Produkt oder Kunde
+	measure 'Plan' = IF(ISFILTERED(dim_produkt) || ISFILTERED(dim_kunde), BLANK(), SUM(fakt_plan[plan_umsatz]))
+		formatString: #,0\ "€"
+		lineageTag: c2935079-e3d4-52a1-bf00-0a39ebdb9df6
+
+	/// Abweichung des Umsatzes vom Plan
+	measure 'Planabweichung' = DIVIDE([Umsatz] - [Plan], [Plan])
+		formatString: 0.0%
+		lineageTag: f846e106-d49c-52a3-8df2-24016c83714a
+
+	/// Umsatz seit Jahresbeginn
+	measure 'Umsatz kumuliert' = TOTALYTD([Umsatz], dim_datum[datum])
+		formatString: #,0\ "€"
+		lineageTag: d73b70da-380b-5eb0-bc7f-17c2ee7b0aa1
+
+	/// Plan seit Jahresbeginn
+	measure 'Plan kumuliert' = TOTALYTD([Plan], dim_datum[datum])
+		formatString: #,0\ "€"
+		lineageTag: 2c7a12be-611e-5841-8ac3-1fa03818a993
+
+	/// Umsatz der zehn größten Kunden in der aktuellen Auswahl
+	measure 'Umsatz Top 10 Kunden' = CALCULATE([Umsatz], TOPN(10, ALLSELECTED(dim_kunde), [Umsatz]))
+		formatString: #,0\ "€"
+		lineageTag: a31bf1e8-58b5-5b3f-9abf-722531fb533e
+
+	/// Abhängigkeit von Großkunden
+	measure 'Anteil Top 10 Kunden' = DIVIDE([Umsatz Top 10 Kunden], [Umsatz])
+		formatString: 0.0%
+		lineageTag: 78e313bc-518f-53f2-a8f4-8957de091075
+
+	/// Nachlass im Verhältnis zum Umsatz nach Listenpreis
+	measure 'Rabattquote' = DIVIDE(SUMX(fakt_verkaeufe, fakt_verkaeufe[menge] * RELATED(dim_produkt[listenpreis])) - [Umsatz], SUMX(fakt_verkaeufe, fakt_verkaeufe[menge] * RELATED(dim_produkt[listenpreis])))
+		formatString: 0.0%
+		lineageTag: 41adbd2e-06e9-5452-b264-7a7bc7e90b0a
+
+	column verkauf_id
+		dataType: int64
+		lineageTag: 6e2e3eae-d9c4-5e41-8d3f-1cf9af61ceb2
+		summarizeBy: none
+		sourceColumn: verkauf_id
+
+	column datum
+		dataType: dateTime
+		formatString: dd.mm.yyyy
+		lineageTag: ab961919-f322-5ee3-824b-a1a9c4f6d61f
+		summarizeBy: none
+		sourceColumn: datum
+
+	column kunde_id
+		dataType: string
+		lineageTag: 24f74fc0-60eb-55fa-87d9-6e91de2574fe
+		summarizeBy: none
+		sourceColumn: kunde_id
+
+	column produkt_id
+		dataType: string
+		lineageTag: 93e3f089-6f55-5d91-a9a7-d084aa56d0a8
+		summarizeBy: none
+		sourceColumn: produkt_id
+
+	column menge
+		dataType: int64
+		lineageTag: 76e15030-0899-50b6-ada8-284fe22309ed
+		summarizeBy: none
+		sourceColumn: menge
+
+	column rabatt
+		dataType: double
+		lineageTag: 376e5919-ee0f-5ae9-9bf2-006432de1dda
+		summarizeBy: none
+		sourceColumn: rabatt
+
+	column umsatz_betrag
+		dataType: double
+		lineageTag: 0135f2c0-c6a1-51c0-84d4-209eecc2c45c
+		summarizeBy: none
+		sourceColumn: umsatz
+
+	column kosten
+		dataType: double
+		lineageTag: f6ab1b2f-d1fe-56e3-bf0e-5ec4afc50391
+		summarizeBy: none
+		sourceColumn: kosten
+
+	partition fakt_verkaeufe = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(Datenordner & "fakt_verkaeufe.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Kopfzeile = Table.PromoteHeaders(Quelle, [PromoteAllScalars = true]),
+				    Typen = Table.TransformColumnTypes(Kopfzeile, {{"verkauf_id", Int64.Type}, {"datum", type date}, {"kunde_id", type text}, {"produkt_id", type text}, {"menge", Int64.Type}, {"rabatt", type number}, {"umsatz", type number}, {"kosten", type number}}, "en-US")
+				in
+				    Typen

@@ -1,0 +1,31 @@
+table fakt_plan
+	lineageTag: 7f037fd8-c78b-5327-8766-cc237b5fa543
+
+	column monat
+		dataType: dateTime
+		formatString: dd.mm.yyyy
+		lineageTag: a3b92bfd-a919-5c10-86ca-fda341f7b6ed
+		summarizeBy: none
+		sourceColumn: monat
+
+	column region
+		dataType: string
+		lineageTag: 245a69a6-2d69-5372-85ea-a94c39edfc65
+		summarizeBy: none
+		sourceColumn: region
+
+	column plan_umsatz
+		dataType: double
+		lineageTag: a108d238-fe8d-5622-a602-4dfbaffbcaa6
+		summarizeBy: none
+		sourceColumn: plan_umsatz
+
+	partition fakt_plan = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(Datenordner & "fakt_plan.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Kopfzeile = Table.PromoteHeaders(Quelle, [PromoteAllScalars = true]),
+				    Typen = Table.TransformColumnTypes(Kopfzeile, {{"monat", type date}, {"region", type text}, {"plan_umsatz", type number}}, "en-US")
+				in
+				    Typen

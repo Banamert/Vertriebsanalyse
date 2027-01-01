@@ -1,0 +1,37 @@
+table dim_kunde
+	lineageTag: 7a19bdd9-e1fd-57d9-878c-2685efda94af
+
+	column kunde_id
+		dataType: string
+		isKey
+		lineageTag: 9b7d0e71-c676-596a-b81a-853a114bd726
+		summarizeBy: none
+		sourceColumn: kunde_id
+
+	column kunde
+		dataType: string
+		lineageTag: 31b0274a-f9f4-500f-93d8-9f4542ca64a4
+		summarizeBy: none
+		sourceColumn: kunde
+
+	column branche
+		dataType: string
+		lineageTag: 7cf28f7d-d6a6-5a15-b432-c2b916038342
+		summarizeBy: none
+		sourceColumn: branche
+
+	column region
+		dataType: string
+		lineageTag: db4e82ce-b0df-589b-a100-04cceac0d6d6
+		summarizeBy: none
+		sourceColumn: region
+
+	partition dim_kunde = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(Datenordner & "dim_kunde.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Kopfzeile = Table.PromoteHeaders(Quelle, [PromoteAllScalars = true]),
+				    Typen = Table.TransformColumnTypes(Kopfzeile, {{"kunde_id", type text}, {"kunde", type text}, {"branche", type text}, {"region", type text}}, "en-US")
+				in
+				    Typen

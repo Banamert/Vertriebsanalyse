@@ -1,0 +1,43 @@
+table dim_produkt
+	lineageTag: 9d87984c-82a8-59e2-9cd7-b7f65a89604a
+
+	column produkt_id
+		dataType: string
+		isKey
+		lineageTag: bab44dda-cc6f-5797-bd40-ef864e2fc0af
+		summarizeBy: none
+		sourceColumn: produkt_id
+
+	column produkt
+		dataType: string
+		lineageTag: 6da077c6-ec1e-575a-b968-8f724be8de55
+		summarizeBy: none
+		sourceColumn: produkt
+
+	column kategorie
+		dataType: string
+		lineageTag: b38f2d33-2397-5a5c-90d6-da694bb4f6ec
+		summarizeBy: none
+		sourceColumn: kategorie
+
+	column listenpreis
+		dataType: double
+		lineageTag: 395a91a6-ffc2-59e3-a50a-a4aeb80daedd
+		summarizeBy: none
+		sourceColumn: listenpreis
+
+	column stueckkosten
+		dataType: double
+		lineageTag: 6105ed84-d473-540b-816d-52c2a88dc5b1
+		summarizeBy: none
+		sourceColumn: stueckkosten
+
+	partition dim_produkt = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(Datenordner & "dim_produkt.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Kopfzeile = Table.PromoteHeaders(Quelle, [PromoteAllScalars = true]),
+				    Typen = Table.TransformColumnTypes(Kopfzeile, {{"produkt_id", type text}, {"produkt", type text}, {"kategorie", type text}, {"listenpreis", type number}, {"stueckkosten", type number}}, "en-US")
+				in
+				    Typen
