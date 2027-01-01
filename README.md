@@ -33,8 +33,23 @@ Sternschema mit zwei Faktentabellen (`fakt_verkaeufe`, `fakt_plan`) und den Dime
 | `data/` | Tabellen als CSV und gesammelt in `datenmodell.xlsx` |
 | `sql/` | Vorjahresvergleich, Marge, Plan-Ist, ABC-Analyse, Rabatte (SQLite) |
 | `src/` | Python-Skripte |
-| `excel/` | Dashboard mit Regionsfilter |
+| `excel/` | Dashboard mit Regionsfilter und acht Excel-Projekte |
 | `bilder/` | Diagramme |
+
+## Excel-Projekte von leicht bis komplex
+
+Acht eigenständige Dateien in `excel/projekte/`. Jede enthält ein Info-Blatt mit Fragestellung, Funktionen und Annahmen.
+
+| Nr. | Projekt | Niveau | Schwerpunkt |
+|---|---|---|---|
+| 1 | [Reisekostenabrechnung](excel/projekte/01_reisekosten.xlsx) | leicht | SUMME, SUMMEWENN, absolute Bezüge |
+| 2 | [Angebotskalkulation](excel/projekte/02_angebotskalkulation.xlsx) | leicht | SVERWEIS, Rabattstaffel, Auswahlliste |
+| 3 | [Offene Posten](excel/projekte/03_offene_posten.xlsx) | mittel | Fälligkeiten, ZÄHLENWENNS, bedingte Formatierung |
+| 4 | [Lager und Bestellvorschlag](excel/projekte/04_lager_bestellvorschlag.xlsx) | mittel | INDEX/VERGLEICH, Meldebestand, ABC-Analyse |
+| 5 | [Budgetkontrolle](excel/projekte/05_budgetkontrolle.xlsx) | fortgeschritten | Plan-Ist mit zwei Filtern und Ampel |
+| 6 | [Kundensegmentierung](excel/projekte/06_kundensegmentierung.xlsx) | fortgeschritten | RFM-Analyse, MAXWENNS, QUANTILSRANG |
+| 7 | [Umsatzprognose 2027](excel/projekte/07_umsatzprognose.xlsx) | schwer | Trend, Saisonindex, Prognosefehler |
+| 8 | [Investitionsrechnung](excel/projekte/08_investitionsrechnung.xlsx) | komplex | Kapitalwert, IKV, Szenarien, Sensitivität |
 
 ## Ausführen
 
@@ -43,6 +58,7 @@ pip install -r requirements.txt
 python src/daten_erzeugen.py
 python src/analyse.py
 python src/excel_erstellen.py
+python src/excel_projekte.py
 ```
 
 ## Grenzen
