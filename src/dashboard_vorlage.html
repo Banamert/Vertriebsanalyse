@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertriebs-Dashboard 2026</title>
+<meta name="description" content="Interaktives Dashboard zu Umsatz, Marge und Planerfüllung eines erfundenen Bürohändlers">
+<style>
+:root{color-scheme:light;--grund:#f4f5f2;--flaeche:#fff;--text:#191919;--leise:#5f625c;--linie:#dfe1db;--s1:#257de0;--s2:#f47230;--minus:#dc3c3d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--grund:#111210;--flaeche:#191919;--text:#efefef;--leise:#a3a69e;--linie:#343632;--s1:#338ced;--s2:#e76624;--minus:#eb6263}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 20px 48px}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.05rem;margin:0 0 2px}
+p{margin:0}.leise{color:var(--leise);font-size:.9rem}
+.filter{display:flex;flex-wrap:wrap;gap:16px 32px;margin:24px 0 20px}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:6px;font-size:.85rem;color:var(--leise)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:.92rem;min-height:40px;padding:6px 14px;border:1px solid var(--linie);border-radius:6px;background:var(--flaeche);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--s1)}button[aria-pressed=true]{background:var(--text);color:var(--flaeche);border-color:var(--text)}
+button:focus-visible,summary:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.zahlen{display:grid;grid-template-columns:repeat(4,1fr);background:var(--flaeche);border:1px solid var(--linie);border-radius:8px;margin:0 0 16px}
+.zahlen div{padding:16px 18px;border-left:1px solid var(--linie);min-width:0}.zahlen div:first-child{border-left:0}
+dt{color:var(--leise);font-size:.88rem}dd{margin:0;font-size:clamp(1.25rem,3.4vw,1.75rem);font-weight:650;letter-spacing:-.01em}dd+dd{font-size:.85rem;font-weight:400;color:var(--leise);letter-spacing:0}
+.raster{display:grid;grid-template-columns:1fr 1fr;gap:16px}.breit{grid-column:1/-1}
+section{background:var(--flaeche);border:1px solid var(--linie);border-radius:8px;padding:18px;min-width:0;position:relative}
+svg{display:block;width:100%;margin-top:12px;touch-action:pan-y}svg text{fill:var(--leise);font-size:13px}svg .wert{fill:var(--text)}
+.legende{display:flex;gap:16px;font-size:.88rem;color:var(--leise);margin-top:8px}.legende i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+#tipp{position:absolute;pointer-events:none;background:var(--text);color:var(--flaeche);font-size:.85rem;padding:8px 10px;border-radius:6px;white-space:nowrap;visibility:hidden}
+.rollen{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-top:1px solid var(--linie);white-space:nowrap}th{color:var(--leise);font-weight:500;border-top:0}th:first-child,td:first-child,th.l,td.l{text-align:left}
+details{margin-top:12px;font-size:.92rem}summary{cursor:pointer;color:var(--leise)}
+footer{margin-top:24px}a{color:inherit}
+@media(max-width:760px){th,td{padding:8px 5px;font-size:.82rem}.raster{grid-template-columns:1fr}.zahlen{grid-template-columns:1fr 1fr}.zahlen div:nth-child(3){border-left:0}.zahlen div:nth-child(n+3){border-top:1px solid var(--linie)}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Vertriebs-Dashboard 2026</h1>
+<p class="leise">Umsatz, Marge und Planerfüllung eines erfundenen Händlers für Bürobedarf. Alle Daten sind simuliert.</p></header>
+<div class="filter" id="filter"></div>
+<dl class="zahlen" id="zahlen" aria-live="polite"></dl>
+<div class="raster">
+<section class="breit"><h2>Umsatz pro Monat</h2><p class="leise">In Tausend Euro, im Vergleich zum Vorjahr</p>
+<div class="legende"><span><i style="background:var(--s1)"></i>2026</span><span><i style="background:var(--s2)"></i>2025</span></div>
+<svg id="linie" role="img" tabindex="0" aria-label="Umsatz pro Monat 2026 und 2025. Mit den Pfeiltasten durch die Monate gehen."></svg><div id="tipp"></div>
+<details><summary>Werte als Tabelle</summary><div class="rollen" id="monatstabelle"></div></details></section>
+<section><h2>Abweichung vom Plan</h2><p class="leise" id="planhinweis"></p><svg id="plan" role="img" aria-label="Abweichung des Umsatzes vom Plan nach Region"></svg></section>
+<section><h2>Deckungsbeitrag nach Kategorie</h2><p class="leise">In Tausend Euro, dahinter die Marge</p><svg id="kategorie" role="img" aria-label="Deckungsbeitrag und Marge nach Kategorie"></svg></section>
+<section class="breit"><h2>Die zehn größten Kunden</h2><p class="leise" id="kundentext"></p><div class="rollen" id="kunden"></div></section>
+</div>
+<footer class="leise">Code, SQL-Abfragen und Excel-Projekte: <a href="https://github.com/Banamert/Vertriebsanalyse">github.com/Banamert/Vertriebsanalyse</a></footer>
+</main>
+<script>
+const D=/*DATEN*/;
+const MON="Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez".split(" ");
+const wahl={region:-1,kategorie:-1};
+const $=id=>document.getElementById(id);
+const zahl=(x,n=0)=>x.toLocaleString("de-DE",{minimumFractionDigits:n,maximumFractionDigits:n});
+const euro=x=>zahl(x)+" €",proz=x=>zahl(x*100,1)+" %",plus=x=>(x>0?"+":"")+proz(x);
+// Zeile: [Jahr 0/1, Monat, Kunde, Kategorie, Umsatz, Kosten]
+function summe(f,r=wahl.region,k=wahl.kategorie){let u=0,c=0;for(const z of D.z)if((r<0||D.kunden[z[2]][1]===r)&&(k<0||z[3]===k)&&f(z)){u+=z[4];c+=z[5]}return{u,db:u-c}}
+const planSumme=r=>D.plan.reduce((s,p)=>s+(r<0||p[0]===r?p[2]:0),0);
+function filter(){
+ for(const [feld,titel,namen] of [["region","Region",D.regionen],["kategorie","Kategorie",D.kategorien]]){
+  const f=document.createElement("fieldset");f.innerHTML=`<legend>${titel}</legend><div class="knoepfe"></div>`;
+  ["Alle",...namen].forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{wahl[feld]=i-1;zeichnen()};b.dataset.feld=feld;b.dataset.i=i-1;f.lastChild.append(b)});
+  $("filter").append(f)}}
+let monate=[];
+function linie(){
+ const s=$("linie"),b=s.clientWidth,h=b<500?230:280,l=38,r=44,o=10,u=26;s.setAttribute("viewBox",`0 0 ${b} ${h}`);s.style.height=h+"px";
+ const max=Math.max(...monate.flat())/1000,roh=max/4,basis=10**Math.floor(Math.log10(roh)),stufe=[1,2,2.5,5,10].find(x=>x*basis>=roh)*basis,oben=Math.ceil(max/stufe)*stufe;
+ const X=i=>l+i*(b-l-r)/11,Y=v=>o+(h-o-u)*(1-v/1000/oben);let t="";
+ for(let v=0;v<=oben+1e-9;v+=stufe)t+=`<line x1="${l}" x2="${b-r}" y1="${Y(v*1000)}" y2="${Y(v*1000)}" stroke="var(--linie)"/><text x="${l-8}" y="${Y(v*1000)+4}" text-anchor="end">${zahl(v,stufe%1?1:0)}</text>`;
+ MON.forEach((m,i)=>{if(b>=500||i%2===0)t+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${m}</text>`});
+ let y26=Y(monate[11][1]),y25=Y(monate[11][0]);if(Math.abs(y26-y25)<15){const m=(y26+y25)/2,d=y26<=y25?-8:8;y26=m+d;y25=m-d}
+ [[0,"--s2","2025",y25],[1,"--s1","2026",y26]].forEach(([j,f,n,y])=>{t+=`<polyline fill="none" stroke="var(${f})" stroke-width="2.5" stroke-linejoin="round" points="${monate.map((m,i)=>X(i)+","+Y(m[j])).join(" ")}"/><text class="wert" x="${b-r+8}" y="${y+4}">${n}</text>`});
+ s.innerHTML=t+`<g id="zeiger" visibility="hidden"><line y1="${o}" y2="${h-u}" stroke="var(--leise)"/><circle r="5" fill="var(--s2)" stroke="var(--flaeche)" stroke-width="2"/><circle r="5" fill="var(--s1)" stroke="var(--flaeche)" stroke-width="2"/></g>`;
+ let akt=-1;const g=$("zeiger"),tipp=$("tipp");
+ const zeige=i=>{akt=i;const x=X(i),[a,c]=monate[i];g.setAttribute("visibility","visible");g.children[0].setAttribute("x1",x);g.children[0].setAttribute("x2",x);
+  [a,c].forEach((v,j)=>{g.children[j+1].setAttribute("cx",x);g.children[j+1].setAttribute("cy",Y(v))});
+  tipp.innerHTML=`<b>${MON[i]}</b><br>2026: ${euro(c)}<br>2025: ${euro(a)}${a?`<br>${plus(c/a-1)}`:""}`;
+  tipp.style.visibility="visible";const w=tipp.offsetWidth,q=s.getBoundingClientRect(),e=s.parentElement.getBoundingClientRect();tipp.style.left=Math.min(Math.max(8,q.left-e.left+x+(x>b/2?-w-14:14)),e.width-w-8)+"px";tipp.style.top=q.top-e.top+8+"px"};
+ const weg=()=>{akt=-1;g.setAttribute("visibility","hidden");tipp.style.visibility="hidden"};
+ s.onpointermove=s.onpointerdown=e=>zeige(Math.max(0,Math.min(11,Math.round((e.clientX-s.getBoundingClientRect().left-l)/((b-l-r)/11)))));
+ s.onpointerleave=s.onblur=weg;
+ s.onkeydown=e=>{if(e.key==="ArrowRight")zeige(Math.min(11,akt+1));else if(e.key==="ArrowLeft")zeige(Math.max(0,akt<0?11:akt-1));else if(e.key==="Escape")weg();else return;e.preventDefault()};weg()}
+function balken(id,daten,aktiv,text,diverg){
+ const s=$(id),b=s.clientWidth,hz=38,h=daten.length*hz;s.setAttribute("viewBox",`0 0 ${b} ${h}`);s.style.height=h+"px";
+ const l=78,platz=diverg?62:100,werte=daten.map(d=>d[1]),max=Math.max(0,...werte),min=Math.min(0,...werte),
+ a=l+(min<0?platz:0),e=b-platz,f=(e-a)/((max-min)||1),null_=a-min*f;
+ s.innerHTML=daten.map(([n,v],i)=>{const w=Math.abs(v)*f,y=i*hz;return`<g opacity="${aktiv<0||aktiv===i?1:.35}"><text class="wert" x="0" y="${y+24}">${n}</text><rect x="${v<0?null_-w:null_}" y="${y+8}" width="${w}" height="22" rx="3" fill="var(${v<0?"--minus":"--s1"})"/><text class="wert" x="${v<0?null_-w-6:null_+w+6}" y="${y+24}" text-anchor="${v<0?"end":"start"}">${text(daten[i])}</text></g>`}).join("")+(diverg?`<line x1="${null_}" x2="${null_}" y1="0" y2="${h}" stroke="var(--leise)"/>`:"")}
+function zeichnen(){
+ document.querySelectorAll("#filter button").forEach(b=>b.setAttribute("aria-pressed",wahl[b.dataset.feld]===+b.dataset.i));
+ const n=summe(z=>z[0]===1),v=summe(z=>z[0]===0),p=planSumme(wahl.region),ohne=wahl.kategorie>=0;
+ $("zahlen").innerHTML=[["Umsatz",euro(n.u),"Vorjahr "+euro(v.u)],["Wachstum",plus(n.u/v.u-1),"zum Vorjahr"],
+  ["Abweichung vom Plan",ohne?"–":plus(n.u/p-1),ohne?"kein Plan pro Kategorie":"Plan "+euro(p)],["Marge",proz(n.db/n.u),"Deckungsbeitrag "+euro(n.db)]]
+  .map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd><dd>${x[2]}</dd></div>`).join("");
+ monate=MON.map((_,m)=>[0,1].map(j=>summe(z=>z[0]===j&&z[1]===m+1).u));linie();
+ $("monatstabelle").innerHTML=`<table><thead><tr><th>Monat</th><th>2026</th><th>2025</th><th>Veränderung</th></tr></thead><tbody>${monate.map(([a,c],i)=>`<tr><td>${MON[i]}</td><td>${euro(c)}</td><td>${euro(a)}</td><td>${a?plus(c/a-1):"–"}</td></tr>`).join("")}</tbody></table>`;
+ $("planhinweis").textContent=ohne?"Gesamter Umsatz der Region, der Plan liegt nicht pro Kategorie vor":"Umsatz im Verhältnis zum Jahresplan";
+ balken("plan",D.regionen.map((r,i)=>[r,summe(z=>z[0]===1,i,-1).u/planSumme(i)-1]).map(x=>x),wahl.region,d=>plus(d[1]),true);
+ balken("kategorie",D.kategorien.map((k,i)=>{const s=summe(z=>z[0]===1,wahl.region,i);return[k,s.db,s.db/s.u]}),wahl.kategorie,d=>`${zahl(d[1]/1000)} · ${proz(d[2])}`,false);
+ const k=new Map();for(const z of D.z){if((wahl.region>=0&&D.kunden[z[2]][1]!==wahl.region)||(ohne&&z[3]!==wahl.kategorie))continue;const e=k.get(z[2])||[0,0,0];e[z[0]]+=z[4];if(z[0])e[2]+=z[4]-z[5];k.set(z[2],e)}
+ const top=[...k].sort((a,b)=>b[1][1]-a[1][1]).slice(0,10);
+ $("kundentext").textContent=`Zusammen ${proz(top.reduce((s,t)=>s+t[1][1],0)/n.u)} des Umsatzes in der aktuellen Auswahl`;
+ $("kunden").innerHTML=`<table><thead><tr><th>Kunde</th><th class="l">Region</th><th>Umsatz</th><th>Zum Vorjahr</th><th>Marge</th></tr></thead><tbody>${top.map(([i,e])=>`<tr><td>${D.kunden[i][0]}</td><td class="l">${D.regionen[D.kunden[i][1]]}</td><td>${euro(e[1])}</td><td>${e[0]?plus(e[1]/e[0]-1):"neu"}</td><td>${e[1]?proz(e[2]/e[1]):"–"}</td></tr>`).join("")}</tbody></table>`}
+filter();zeichnen();let breite=innerWidth;addEventListener("resize",()=>{if(innerWidth!==breite){breite=innerWidth;zeichnen()}});
+</script>
+</body>
+</html>

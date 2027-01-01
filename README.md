@@ -4,6 +4,10 @@ Umsatz, Marge und Planerfüllung eines erfundenen B2B-Händlers für Bürobedarf
 
 > **Alle Daten sind frei erfunden** und mit einem Python-Skript simuliert.
 
+**[Interaktives Web-Dashboard öffnen](https://banamert.github.io/Vertriebsanalyse/)**
+
+[![Web-Dashboard](docs/vorschau.png)](https://banamert.github.io/Vertriebsanalyse/)
+
 ## Projekt auf einen Blick
 
 | Geschäftsfrage | Analyse |
@@ -45,6 +49,7 @@ Sternschema mit zwei Faktentabellen (`fakt_verkaeufe`, `fakt_plan`) und den Dime
 | `sql/` | Vorjahresvergleich, Marge, Plan-Ist, ABC-Analyse, Rabatte (SQLite) |
 | `src/` | Python-Skripte |
 | `excel/` | Dashboard mit Regionsfilter und neun Excel-Projekte |
+| `docs/` | Web-Dashboard für GitHub Pages (HTML und JavaScript) |
 | `powerbi/` | [Power-BI-Bericht](powerbi) als PBIP-Projekt |
 | `bilder/` | Diagramme |
 | `fortgeschritten/` | [Umsatzbrücke, Kaufserien, kumulierter Plan](fortgeschritten) |
@@ -75,6 +80,7 @@ python src/excel_erstellen.py
 python src/excel_projekte.py
 python fortgeschritten/analyse.py
 python src/powerbi_erstellen.py
+python src/dashboard_erstellen.py
 ```
 
 ## Qualitätsprüfung
