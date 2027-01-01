@@ -4,6 +4,17 @@ Umsatz, Marge und Planerfüllung eines erfundenen B2B-Händlers für Bürobedarf
 
 > **Alle Daten sind frei erfunden** und mit einem Python-Skript simuliert.
 
+## Projekt auf einen Blick
+
+| Geschäftsfrage | Analyse |
+|---|---|
+| Wie entwickelt sich der Umsatz? | Vorjahresvergleich, Plan-Ist und Umsatzbrücke |
+| Welche Produkte sind rentabel? | Deckungsbeitrag und Marge nach Kategorie |
+| Wie konzentriert ist der Umsatz? | ABC-Analyse und Kaufserien |
+| Welche Auswirkungen haben Rabatte? | Umsatz und Marge nach Rabattstufe |
+
+**Werkzeuge:** Python (pandas, matplotlib), SQLite (SQL), Excel (openpyxl). Die simulierten Daten sind reproduzierbar (fester Zufallsstartwert 7).
+
 ## Ergebnisse 2026
 
 - Der Umsatz stieg um 5,3 % auf 3,34 Mio. €, blieb aber 0,7 % unter dem Plan.
@@ -63,6 +74,16 @@ python src/excel_erstellen.py
 python src/excel_projekte.py
 python fortgeschritten/analyse.py
 ```
+
+## Qualitätsprüfung
+
+Nach den obigen fünf Python-Befehlen lässt sich das Projekt mit folgendem Befehl prüfen:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Die fünf Tests prüfen Schlüssel und Datenbeziehungen, Umsatz- und Kostenberechnung, alle acht SQL-Abfragen, Excel-Dateien (Struktur/Formeln) und vier PNG-Diagramme. Die Umsatzbrücke darf wegen separater Rundung auf volle Euro geringfügig abweichen. Excel-Formelergebnisse müssen in Excel berechnet werden; der Strukturtest ersetzt diese Berechnung nicht.
 
 ## Grenzen
 
